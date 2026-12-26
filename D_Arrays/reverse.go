@@ -7,10 +7,9 @@ import (
 func main() {
 	numbers := [5]int{10, 20, 30, 40, 50}
 
-	for i := 0; i < len(numbers)/2; i++ {
-		temp := numbers[i]
-		numbers[i] = numbers[len(numbers)-1-i]
-		numbers[len(numbers)-1-i] = temp
+	for i, j := 0, len(numbers)-1; i < j; i, j = i+1, j-1 {
+
+		numbers[i], numbers[j] = numbers[j], numbers[i]
 	}
 	fmt.Println("Reverse order:", numbers)
 }
